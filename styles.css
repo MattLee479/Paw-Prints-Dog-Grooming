@@ -186,6 +186,20 @@ a {
     transform: rotate(-45deg) translate(7px, -6px);
 }
 
+
+html {
+  scroll-behavior: smooth;
+  /* Offset all in-page anchors by your fixed navbar height */
+  scroll-padding-top: 10px; /* tweak to match your real header height */
+}
+/* make sure the buttons are the top clickable thing */
+.hero-actions { position: relative; z-index: 10; }
+
+/* decorative layers shouldn't capture clicks */
+.pawprint-trail,
+.floating-bubble,
+.hero-image { pointer-events: none; }
+
 /* Buttons */
 .cta-button {
     font-family: var(--font-body);
@@ -200,6 +214,9 @@ a {
     letter-spacing: 0.5px;
     position: relative;
     overflow: hidden;
+    display:inline-flex; 
+    align-items:center; 
+    justify-content:center;
 }
 
 .cta-button.primary {
@@ -238,6 +255,11 @@ a {
     background: var(--midnight-collar);
     color: white;
     transform: scale(1.03);
+}
+
+/* offset for fixed navbar (~80–100px) */
+section, .services, .about, .contact, .gallery, .testimonials {
+  scroll-margin-top: 96px;
 }
 
 /* Hero Section */
@@ -509,10 +531,146 @@ a {
     font-weight: 500;
 }
 
+
+/* Gallery Section (dog site) */
+.gallery{
+  padding: var(--space-section) 0;
+  background: linear-gradient(135deg, var(--porcelain-white) 0%,
+                              rgba(232,178,76,0.05) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* keep gallery content above the moving paw */
+.gallery .container{ position: relative; z-index: 1; }
+
+/* reuse your existing paw trail animation, but scoped to gallery */
+.gallery .pawprint-trail{
+  position: absolute;
+  left: 0;
+  bottom: -40px;       /* tweak if you want it higher/lower */
+  width: 100%;
+  height: 100px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gallery .pawprint-trail::before,
+.gallery .pawprint-trail::after{
+  content: '🐾';
+  position: absolute;
+  font-size: 24px;
+  opacity: 0.08;       /* a touch fainter than hero */
+  animation: pawprint-move 8s linear infinite; /* you already have this keyframe */
+}
+
+.gallery .pawprint-trail::after{
+  animation-delay: 4s;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* responsive */
+  gap: var(--space-l);                                        /* was --spacing-m */
+}
+
+.gallery-item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--light-gray);                              /* was --soft-grey */
+  border-radius: var(--radius-large);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.gallery-item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* optional overlay if you want captions on hover */
+.gallery-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  background: linear-gradient(to top, rgba(26,26,26,.8) 0%, transparent 100%);
+  color: #fff;                                                /* was --white */
+  padding: var(--space-m);                                    /* was --spacing-m */
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+.gallery-footer {
+  text-align: center;
+  margin-top: var(--space-xl);                                /* was --spacing-xl */
+}
+.gallery-footer p {
+  color: rgba(0,0,0,.6);                                      /* was --dark-grey */
+  margin-bottom: var(--space-l);                              /* was --spacing-l */
+}
+
+.gallery-buttons {
+  display: flex;
+  gap: var(--space-m);                                        /* was --spacing-m */
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Hidden tiles for “View More” */
+.gallery-hidden { display: none; }
+
 /* Testimonials Section */
+/* --- carousel shell --- */
+.reviews-wrap{
+  position: relative;
+}
+
+.reviews-nav{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px; height: 40px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0,0,0,.06);
+  color: var(--midnight-collar);
+  font-size: 22px;
+  line-height: 1;
+  display: grid; place-items: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: var(--transition-smooth);
+}
+.reviews-nav:hover { background: rgba(0,0,0,.12); }
+.reviews-nav.prev{ left: -4px; }
+.reviews-nav.next{ right: -4px; }
+
+/* --- the horizontal track --- */
+.reviews-track{
+  display: flex;
+  gap: var(--space-xl);
+  overflow-x: auto;
+  padding: var(--space-m) 0 var(--space-l);
+  scroll-snap-type: x mandatory;
+  -ms-overflow-style: none;     /* IE/Edge */
+  scrollbar-width: none;        /* Firefox */
+}
+.reviews-track::-webkit-scrollbar{ display: none; }  /* Chrome/Safari */
+
+/* reuse your testimonial card visuals; just size it for the carousel */
+.reviews-track .testimonial-card{
+  flex: 0 0 clamp(260px, 32vw, 360px);  /* card width for slide */
+  scroll-snap-align: start;
+}
+
+
 .testimonials {
     padding: var(--space-section) 0;
-    background: white;
+    background: linear-gradient(180deg, var(--porcelain-white) 0%, white 100%);
 }
 
 .testimonials-grid {
@@ -703,58 +861,134 @@ address {
     border-bottom: none;
 }
 
-/* Footer */
+/* Footer (single source of truth) */
 .footer {
-    background: var(--midnight-collar);
-    color: white;
-    padding: var(--space-xxl) 0 var(--space-l);
+  background: var(--midnight-collar);
+  color: #fff;
+  padding: var(--space-xxl) 0 var(--space-xl);   /* more bottom padding */
 }
 
-.footer-content {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: var(--space-xxl);
-    margin-bottom: var(--space-xl);
+/* Top area */
+.footer-top {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);                           /* fixed token */
+  margin-bottom: var(--space-xxl);                /* bigger gap above bottom bar */
+  text-align: center;
 }
 
-.footer-brand .logo {
-    color: white;
-    margin-bottom: var(--space-m);
+.footer-column {
+  text-align: center; /* centers headings + text */
 }
 
-.footer-brand p {
-    opacity: 0.8;
+.footer-title {
+  font-size: 24px;
+  margin-bottom: var(--spacing-m);
 }
 
-.footer-links h4,
-.footer-contact h4 {
-    margin-bottom: var(--space-m);
-    color: var(--golden-retriever);
+.footer-column h4 {
+  font-family: var(--golden-retriever);
+  font-weight: 500;
+  margin-bottom: var(--spacing-m);
 }
 
-.footer-links a {
-    display: block;
-    margin-bottom: var(--space-s);
-    opacity: 0.8;
-    transition: var(--transition-smooth);
+.footer-column p {
+  color: var(--soft-grey);
+  margin-bottom: var(--spacing-s);
 }
 
-.footer-links a:hover {
-    opacity: 1;
-    color: var(--golden-retriever);
+/* Quick Links list */
+.footer-column ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;              /* ✅ use flex instead */
+  flex-direction: column;     /* stack items vertically */
+  align-items: center;        /* center them horizontally */
 }
 
-.footer-contact p {
-    margin-bottom: var(--space-s);
-    opacity: 0.9;
+.footer-column li {
+  margin-bottom: var(--spacing-s);
+  text-align: center;         /* center link text */
+}
+.footer-column a {
+  color: var(--soft-grey);
+  transition: var(--transition);
+}
+.footer-column a:hover {
+  color: var(--golden-retriever);
 }
 
+/* Social buttons (fix tokens + add spacing) */
+.social-links-F,
+.social-links-I {
+  display: flex;
+  justify-content: center;
+}
+
+.social-links-F { margin-top: var(--space-m); margin-bottom: var(--space-m); }
+.social-links-I { margin-top: var(--space-m); }
+
+.social-links-F a,
+.social-links-I a {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* keep your gradients */
+.social-links-F a { background: linear-gradient(45deg, #515BD4, #4c4ae2); }
+.social-links-I a { background: linear-gradient(45deg, #515BD4, #8134AF, #DD2A7B, #FEDA77, #F58529); }
+
+/* optional hover */
+.social-links-F a:hover,
+.social-links-I a:hover { transform: translateY(-2px); opacity: .95; }
+
+
+/* Bottom bar */
 .footer-bottom {
-    text-align: center;
-    padding-top: var(--space-l);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    opacity: 0.7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-top: var(--space-xl);                   /* more space inside bottom bar */
+  margin-top: var(--space-l);                     /* space outside, above the border */
+  border-top: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.75);
+  font-size: 14px;
+  flex-wrap: wrap;
+  text-align: center;
 }
+.footer-bottom .dot { opacity: .45; }
+
+/* Credit logo */
+.credit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  text-decoration: none;
+}
+.credit img {
+  height: 24px;
+  width: auto;
+  display: block;
+}
+
+/* Visually-hidden text for accessibility */
+.sr-only{
+  position:absolute;
+  width:1px; height:1px;
+  padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0);
+  white-space:nowrap; border:0;
+}
+
+.footer-logo { display:flex; align-items:center; gap: 8px; margin: 0; }
+.footer-logo img { height: 24px; width:auto; display:block; }
 
 /* Animations */
 @keyframes bounce {
@@ -868,20 +1102,84 @@ address {
     .contact-content {
         grid-template-columns: 1fr;
     }
+
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* show one big card, centered */
+  .reviews-track{
+    gap: var(--space-l);
+    padding: var(--space-m) 7.5vw;        /* side gutters */
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 7.5vw;         /* snap relative to the gutters */
+  }
+  .reviews-track .testimonial-card{
+    flex: 0 0 85vw;                       /* slide width */
+    scroll-snap-align: center;            /* center the active card */
+  }
+
+  /* (optional) hide arrows on small screens */
+  .reviews-nav{ display:none; }
     
-    .testimonials-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .testimonial-summary {
-        flex-direction: column;
-        gap: var(--space-l);
-    }
-    
-    .footer-content {
-        grid-template-columns: 1fr;
-        text-align: center;
-    }
+  /* add comfy side padding on phones */
+  .footer .container{
+    padding-left: var(--space-l);
+    padding-right: var(--space-l);
+  }
+
+  /* stack columns with healthy gaps */
+  .footer-top{
+    grid-template-columns: 1fr;
+    row-gap: var(--space-xl);               /* fix: was --spacing-xl */
+    text-align: center;
+  }
+
+  /* title + copy spacing */
+  .footer-title{
+    font-size: 22px;
+    line-height: 1.3;
+    margin-bottom: var(--space-s);          /* fix: was --spacing-m */
+  }
+  .footer-column p{
+    margin: 0;                              /* tighten the tagline lines */
+    opacity: .85;
+  }
+
+  /* Quick links in 2 neat columns so it’s not miles tall */
+  .footer-column ul{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+    gap: var(--space-s) var(--space-l);
+    justify-items: center;
+    margin-top: var(--space-m);
+  }
+  .footer-column li{ margin: 0; }
+
+  /* Social buttons: full-width-ish, centered, bigger tap targets */
+  .social-links-F,
+  .social-links-I{
+    justify-content: center;
+    margin-top: var(--space-l);
+    margin-bottom: 0;
+  }
+  .social-links-F a,
+  .social-links-I a{
+    width: 100%;
+    max-width: 320px;
+    padding: 14px 22px;                     /* bigger touch size */
+    border-radius: 10px;
+    margin-inline: auto;
+  }
+
+  /* bottom bar: add breathing room + smaller text */
+  .footer-bottom{
+    padding-top: var(--space-l);
+    margin-top: var(--space-l);
+    gap: 10px;
+    font-size: 13px;
+  }
+  .credit img{ height: 20px; }
+
+    .footer-grid { grid-template-columns: 1fr; }
     
     .floating-bubble {
         font-size: 32px;
@@ -903,5 +1201,15 @@ address {
     
     .summary-number {
         font-size: 28px;
+    }
+      .footer-bottom{ gap:10px; }
+  .credit img{ height:20px; }
+}
+
+/* Tablet Responsiveness */
+@media (min-width: 769px) and (max-width: 1024px) {
+   
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
     }
 }

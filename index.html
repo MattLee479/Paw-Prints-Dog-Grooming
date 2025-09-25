@@ -19,6 +19,42 @@
     
     <link rel="stylesheet" href="styles.css">
 </head>
+<script>
+(function () {
+  const PHONE = '447881905019';
+  const makeUrl = (service) => {
+    const text =
+      `Hi Paw Prints! I'd like to book a *${service}*.\n\n` +
+      `Dog's name & breed: ____\n` +
+      `Preferred date/time: ____\n` +
+      `Any notes: ____\n\nThanks!`;
+    return `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+  };
+
+  document.querySelectorAll('.service-card').forEach(card => {
+    const service = card.querySelector('h3')?.textContent?.trim();
+    const btn = card.querySelector('.cta-button.primary');
+    if (!service || !btn) return;
+
+    // If it's a <button>, turn it into a link
+    if (btn.tagName === 'BUTTON') {
+      const a = document.createElement('a');
+      a.className = btn.className;
+      a.textContent = btn.textContent || 'Book This';
+      a.href = makeUrl(service);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      btn.replaceWith(a);
+    } else {
+      // If it's already an <a>, just set the href
+      btn.href = makeUrl(service);
+      btn.target = '_blank';
+      btn.rel = 'noopener';
+    }
+  });
+})();
+</script>
+
 <body>
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
@@ -32,10 +68,11 @@
                     <a href="#home" class="nav-link">Home</a>
                     <a href="#services" class="nav-link">Services</a>
                     <a href="#about" class="nav-link">About</a>
+                    <a href="#gallery" class="nav-link">Gallery</a>
                     <a href="#testimonials" class="nav-link">Reviews</a>
                     <a href="#contact" class="nav-link">Contact</a>
                 </div>
-                <button class="cta-button primary">Get a Quote</button>
+                <a class="cta-button primary" href="#contact">Get a Quote</a>
                 <button class="mobile-menu-toggle" id="mobileMenuToggle">
                     <span></span>
                     <span></span>
@@ -59,8 +96,8 @@
                     <span class="rating-text">4.8 rating • 39 happy customers</span>
                 </div>
                 <div class="hero-actions">
-                    <button class="cta-button primary" onclick="scrollToSection('contact')">Book Now</button>
-                    <button class="cta-button secondary" onclick="scrollToSection('services')">View Services</button>
+                <a class="cta-button primary" href="#contact">Book Now</a>
+                <a class="cta-button secondary" href="#services">View Services</a>
                 </div>
                 <div class="pawprint-trail"></div>
             </div>
@@ -81,37 +118,53 @@
             </div>
             
             <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">🛁</div>
-                    <h3>Full Groom</h3>
-                    <p class="service-description">Complete grooming package including bath, trim, nails, and ears</p>
-                    <div class="service-price">From £35</div>
-                    <button class="cta-button primary">Book This</button>
-                </div>
+<div class="service-card">
+  <div class="service-icon">🛁</div>
+  <h3>Full Groom</h3>
+  <p class="service-description">Complete grooming package including bath, trim, nails, and ears</p>
+  <div class="service-price">From £35</div>
+  <a class="cta-button primary"
+     target="_blank" rel="noopener"
+     href="https://wa.me/447881905019?text=Hi%20Paw%20Prints!%20I%27d%20like%20to%20book%20a%20*Full%20Groom*.%0A%0ADog%27s%20name%20%26%20breed:%20____%0APreferred%20date%2Ftime:%20____%0AAny%20notes:%20____%0A%0AThanks!">
+    Book This
+  </a>
+</div>
                 
                 <div class="service-card">
                     <div class="service-icon">✂️</div>
                     <h3>Trim & Tidy</h3>
                     <p class="service-description">Professional haircut and styling for your pup</p>
                     <div class="service-price">From £25</div>
-                    <button class="cta-button primary">Book This</button>
-                </div>
+  <a class="cta-button primary"
+     target="_blank" rel="noopener"
+     href="https://wa.me/447881905019?text=Hi%20Paw%20Prints!%20I%27d%20like%20to%20book%20a%20*Full%20Groom*.%0A%0ADog%27s%20name%20%26%20breed:%20____%0APreferred%20date%2Ftime:%20____%0AAny%20notes:%20____%0A%0AThanks!">
+    Book This
+  </a>
+</div>
                 
                 <div class="service-card">
                     <div class="service-icon">💅</div>
                     <h3>Nail & Paw Care</h3>
                     <p class="service-description">Nail trimming and paw pad treatment</p>
                     <div class="service-price">From £15</div>
-                    <button class="cta-button primary">Book This</button>
-                </div>
+  <a class="cta-button primary"
+     target="_blank" rel="noopener"
+     href="https://wa.me/447881905019?text=Hi%20Paw%20Prints!%20I%27d%20like%20to%20book%20a%20*Full%20Groom*.%0A%0ADog%27s%20name%20%26%20breed:%20____%0APreferred%20date%2Ftime:%20____%0AAny%20notes:%20____%0A%0AThanks!">
+    Book This
+  </a>
+</div>
                 
                 <div class="service-card">
                     <div class="service-icon">🧼</div>
                     <h3>Bath & Brush</h3>
                     <p class="service-description">Refreshing bath with premium shampoo and thorough brushing</p>
                     <div class="service-price">From £20</div>
-                    <button class="cta-button primary">Book This</button>
-                </div>
+  <a class="cta-button primary"
+     target="_blank" rel="noopener"
+     href="https://wa.me/447881905019?text=Hi%20Paw%20Prints!%20I%27d%20like%20to%20book%20a%20*Full%20Groom*.%0A%0ADog%27s%20name%20%26%20breed:%20____%0APreferred%20date%2Ftime:%20____%0AAny%20notes:%20____%0A%0AThanks!">
+    Book This
+  </a>
+</div>
             </div>
         </div>
     </section>
@@ -160,50 +213,132 @@
         </div>
     </section>
 
-    <!-- Testimonials Section -->
-    <section class="testimonials" id="testimonials">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Happy Tails</h2>
-                <p class="section-subtitle">What our customers say</p>
-            </div>
-            
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">★★★★★</div>
-                    <p class="testimonial-text">"Absolutely wonderful service! My golden retriever always comes out looking fantastic and happy."</p>
-                    <div class="testimonial-author">- Sarah M.</div>
-                </div>
-                
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">★★★★★</div>
-                    <p class="testimonial-text">"Professional, caring, and great with nervous dogs. Highly recommend Paw Prints!"</p>
-                    <div class="testimonial-author">- John D.</div>
-                </div>
-                
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">★★★★★</div>
-                    <p class="testimonial-text">"Best grooming service in Southampton! My poodle loves coming here."</p>
-                    <div class="testimonial-author">- Emma R.</div>
-                </div>
-            </div>
-            
-            <div class="testimonial-summary">
-                <div class="summary-item">
-                    <span class="summary-number">4.8</span>
-                    <span class="summary-label">Average Rating</span>
-                </div>
-                <div class="summary-item">
-                    <span class="summary-number">39</span>
-                    <span class="summary-label">Happy Customers</span>
-                </div>
-                <div class="summary-item">
-                    <span class="summary-number">100%</span>
-                    <span class="summary-label">Recommend Us</span>
-                </div>
-            </div>
-        </div>
-    </section>
+ <!-- Gallery Section -->
+<section id="gallery" class="gallery">
+   <div class="pawprint-trail"></div> 
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Gallery of Our Work</h2>
+      <p class="section-subtitle">
+        Browse our portfolio of beautiful nail designs and Bio Sculpture treatments
+      </p>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+  <!-- always-visible 4 -->
+  <div class="gallery-item">
+    <img src="assets/ex1.png" alt="Dog" loading="lazy" decoding="async" width="400" height="400">
+  </div>
+  <div class="gallery-item">
+    <img src="assets/ex1.png" alt="Dog" loading="lazy" decoding="async" width="400" height="400">
+  </div>
+  <div class="gallery-item">
+    <img src="assets/ex1.png" alt="Dog" loading="lazy" decoding="async" width="400" height="400">
+  </div>
+  <div class="gallery-item">
+    <img src="assets/ex1.png" alt="Dog" loading="lazy" decoding="async" width="400" height="400">
+  </div>
+
+  <!-- hidden by default -->
+  <div class="gallery-item gallery-hidden">
+    <img src="assets/ex2.png" alt="Dog" loading="lazy" decoding="async" width="400" height="400">
+  </div>
+  <div class="gallery-item gallery-hidden">
+    <img src="assets/ex2.png" alt="Dog" loading="lazy" decoding="async" width="400" height="400">
+  </div>
+  <div class="gallery-item gallery-hidden">
+    <img src="assets/ex2.png" alt="Dog" loading="lazy" decoding="async" width="400" height="400">
+  </div>
+  <div class="gallery-item gallery-hidden">
+    <img src="assets/ex2.png" alt="Dog" loading="lazy" decoding="async" width="400" height="400">
+  </div>
+  <div class="gallery-item gallery-hidden">
+    <img src="assets/ex2.png" alt="Dog" loading="lazy" decoding="async" width="400" height="400">
+  </div>
+  <div class="gallery-item gallery-hidden">
+    <img src="assets/ex2.png" alt="Dog" loading="lazy" decoding="async" width="400" height="400">
+  </div>
+  <div class="gallery-item gallery-hidden">
+    <img src="assets/ex2.png" alt="Dog" loading="lazy" decoding="async" width="400" height="400">
+  </div>
+  <div class="gallery-item gallery-hidden">
+    <img src="assets/ex2.png" alt="Dog" loading="lazy" decoding="async" width="400" height="400">
+  </div>
+</div>
+
+
+    <div class="gallery-footer">
+      <p>Each design is customized to match your personal style</p>
+      <div class="gallery-buttons">
+        <button id="viewMoreBtn" class="cta-button primary">View More</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews (carousel but styled like your testimonials) -->
+<section id="testimonials" class="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Happy Tails</h2>
+      <p class="section-subtitle">What our customers say</p>
+    </div>
+
+    <!-- Optional summary row — remove if you don't need it -->
+    <div class="reviews-summary" style="text-align:center; margin-bottom: var(--space-xl);">
+      <div class="stars" aria-label="Rated 4.8 out of 5">★★★★★</div>
+      <div class="score" style="opacity:.8;"> <strong>4.8</strong> average · <span>39 reviews</span></div>
+    </div>
+
+    <div class="reviews-wrap">
+      <button class="reviews-nav prev" aria-label="Previous reviews" type="button">‹</button>
+
+      <!-- Track: uses testimonial-card inside so your existing card styles apply -->
+      <div class="reviews-track" id="reviewsTrack" tabindex="0" aria-label="Client reviews">
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 out of 5">★★★★★</div>
+          <p class="testimonial-text">"Absolutely wonderful service! My golden retriever always comes out looking fantastic and happy."</p>
+          <div class="testimonial-author">- Sarah M.</div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 out of 5">★★★★★</div>
+          <p class="testimonial-text">"Professional, caring, and great with nervous dogs. Highly recommend Paw Prints!"</p>
+          <div class="testimonial-author">- John D.</div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 out of 5">★★★★★</div>
+          <p class="testimonial-text">"Best grooming service in Southampton! My poodle loves coming here."</p>
+          <div class="testimonial-author">- Emma R.</div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 out of 5">★★★★★</div>
+          <p class="testimonial-text">"Made my pup look amazong"</p>
+          <div class="testimonial-author">- Mark S.</div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 out of 5">★★★★★</div>
+          <p class="testimonial-text">"Sam was extreamly careful with out nervous dog and did an excellent job"</p>
+          <div class="testimonial-author">- Harry L.</div>
+        </article>
+        
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 out of 5">★★★★★</div>
+          <p class="testimonial-text">"Couldn't have done a better job, my cockerpoo is looking amazing again!"</p>
+          <div class="testimonial-author">- Peter P.</div>
+        </article>        
+
+        <!-- add more <article class="testimonial-card">…</article> as you like -->
+      </div>
+
+      <button class="reviews-nav next" aria-label="Next reviews" type="button">›</button>
+    </div>
+  </div>
+</section>
+
 
     <!-- Contact Section -->
     <section class="contact" id="contact">
@@ -281,8 +416,12 @@
                         <h3>Business Hours</h3>
                         <div class="hours-list">
                             <div class="hours-item">
-                                <span>Monday - Saturday</span>
-                                <span>Open - 6:00 PM</span>
+                                <span>Monday - Friday</span>
+                                <span>10am - 6:00 PM</span>
+                            </div>
+                            <div class="hours-item">
+                                <span>Saturday</span>
+                                <span>10am - 4pm</span>
                             </div>
                             <div class="hours-item">
                                 <span>Sunday</span>
@@ -296,70 +435,183 @@
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <div class="logo">
-                        <span class="paw-icon">🐾</span>
-                        <span>Paw Prints Dog Grooming</span>
-                    </div>
-                    <p>Professional grooming with love and care</p>
-                </div>
-                
-                <div class="footer-links">
-                    <h4>Quick Links</h4>
-                    <a href="#services">Services</a>
-                    <a href="#about">About Us</a>
-                    <a href="#contact">Contact</a>
-                </div>
-                
-                <div class="footer-contact">
-                    <h4>Contact Info</h4>
-                    <p>📞 07881 905019</p>
-                    <p>📍 Tolton, Southampton</p>
-                    <p>⭐ 4.8 Rating (39 Reviews)</p>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <p>&copy; 2024 Paw Prints Dog Grooming. All rights reserved.</p>
-            </div>
+<footer class="footer">
+  <div class="container">
+
+    <!-- Top -->
+    <div class="footer-top">
+      <div class="footer-column">
+        <h3 class="footer-title">Paw Prints Dog Grooming</h3>
+        <p>Professional grooming with love and care</p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#testimonials">Our Reviews</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Contact Info</h4>
+        <p>📍 Tolton, Southampton</p>
+        <p>📞 07881 905019</p>
+        <p>⭐ 4.8 Rating (39 Reviews)</p>
+        <div class="social-links-F">
+          <a href="https://www.facebook.com/profile.php?id=61580148629984" aria-label="Facebook">Follow us on Facebook</a>
         </div>
-    </footer>
+        <div class="social-links-I">
+          <a href="https://www.instagram.com/solarisai.co.uk/" aria-label="Instagram">Follow us on Instagram</a>
+        </div>
+      </div>
+    </div>
 
-    <script>
-        // Mobile menu toggle
-        document.getElementById('mobileMenuToggle').addEventListener('click', function() {
-            document.getElementById('navMenu').classList.toggle('active');
-            this.classList.toggle('active');
-        });
+    <!-- Bottom -->
+<div class="footer-bottom">
+  <span>© 2025 Paw Prints Dog Grooming. All rights reserved.</span>
+  <span class="dot" aria-hidden="true">·</span>
 
-        // Smooth scroll
-        function scrollToSection(sectionId) {
-            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
-        }
+  <!-- Logo-only credit -->
+  <a class="credit" href="https://www.solarisai.co.uk"
+     target="_blank" rel="noopener"
+     aria-label="Website by Solaris AI">
+    <img src="assets/solarisai.webp" alt="">
+    <span class="sr-only">Website by Solaris AI</span>
+  </a>
+</div>
 
-        // Form submission
-        document.getElementById('quoteForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            document.getElementById('formSuccess').style.display = 'block';
-            this.reset();
-            setTimeout(() => {
-                document.getElementById('formSuccess').style.display = 'none';
-            }, 5000);
-        });
+</footer>
 
-        // Navbar scroll effect
-        window.addEventListener('scroll', function() {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 100) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-    </script>
+<script>
+  (function () {
+    const PHONE = '447881905019';
+
+    const buildWaUrl = (service) => {
+      const text =
+        `Hi! I'd like to book the "${service}" service.\n` +
+        `Dog's name & breed: ____\n` +
+        `Preferred date/time: ____\n` +
+        `Thanks!`;
+      return `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+    };
+
+    document.querySelectorAll('.service-cta[data-service]').forEach(a => {
+      const service = a.dataset.service || 'Grooming';
+      a.href = buildWaUrl(service);
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
+  })();
+</script>
+<script>
+// ------- Gallery: View More / View Less -------
+const hiddenItems = document.querySelectorAll('.gallery-hidden');
+const viewMoreBtn = document.getElementById('viewMoreBtn');
+let galleryExpanded = false;
+
+// ensure hidden by default (in case CSS didn't apply yet)
+hiddenItems.forEach(el => (el.style.display = 'none'));
+
+function toggleGallery() {
+  galleryExpanded = !galleryExpanded;
+  hiddenItems.forEach(el => (el.style.display = galleryExpanded ? 'block' : 'none'));
+  if (viewMoreBtn) viewMoreBtn.textContent = galleryExpanded ? 'View Less' : 'View More';
+}
+
+// if you keep the inline onclick, this still works.
+// Or attach here and remove the inline attribute:
+if (viewMoreBtn) viewMoreBtn.addEventListener('click', toggleGallery);
+</script>
+   <script>
+  // Mobile menu toggle
+  const toggleBtn = document.getElementById('mobileMenuToggle');
+  const navMenu = document.getElementById('navMenu');
+
+  toggleBtn.addEventListener('click', function() {
+    navMenu.classList.toggle('active');
+    this.classList.toggle('active');
+  });
+
+  // Close menu when a nav link is clicked
+  document.querySelectorAll('#navMenu .nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      navMenu.classList.remove('active');
+      toggleBtn.classList.remove('active');
+    });
+  });
+
+  // Smooth scroll
+  function scrollToSection(sectionId) {
+    document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Form submission
+  document.getElementById('quoteForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('formSuccess').style.display = 'block';
+    this.reset();
+    setTimeout(() => {
+      document.getElementById('formSuccess').style.display = 'none';
+    }, 5000);
+  });
+</script>
+
+<script>
+(function() {
+  const track = document.getElementById('reviewsTrack');
+  if (!track) return;
+
+  const prevBtn = document.querySelector('.reviews-nav.prev');
+  const nextBtn = document.querySelector('.reviews-nav.next');
+
+  function cardWidth(){
+    const first = track.querySelector('.testimonial-card');
+    if (!first) return 0;
+    const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || 0) || 0;
+    return Math.ceil(first.getBoundingClientRect().width + gap);
+  }
+
+  function scrollByOne(dir){
+    track.scrollBy({ left: dir * cardWidth(), behavior: 'smooth' });
+  }
+
+  prevBtn?.addEventListener('click', () => scrollByOne(-1));
+  nextBtn?.addEventListener('click', () => scrollByOne(1));
+
+  // keyboard support on the track
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') scrollByOne(-1);
+    if (e.key === 'ArrowRight') scrollByOne(1);
+  });
+
+  // keep it accurate on resize
+  let rAF;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(rAF);
+    rAF = requestAnimationFrame(() => {/* recalculated lazily via cardWidth() */});
+  });
+})();
+</script>
+<!-- ADD THIS BELOW -->
+<script>
+(function () {
+  const track = document.getElementById('reviewsTrack');
+  if (!track) return;
+
+  function centerFirstCard() {
+    const first = track.querySelector('.testimonial-card');
+    if (!first) return;
+    const left = first.offsetLeft - (track.clientWidth - first.clientWidth) / 2;
+    track.scrollTo({ left: Math.max(0, left), behavior: 'auto' });
+  }
+
+  window.addEventListener('load', centerFirstCard);
+  window.addEventListener('resize', centerFirstCard);
+})();
+</script>
 </body>
-
 </html>
